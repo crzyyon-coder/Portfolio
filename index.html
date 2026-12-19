@@ -209,9 +209,44 @@
     .video-grid, .commentary-grid, .camp-grid, .mpp-products, .ed-grid, .exp-grid, .growth-grid, .hero-stats { grid-template-columns: 1fr; }
     #growth, #featured, #commentary, #campaigns, #mpp, #editorial, #expertise, #contact { padding: 4rem 1.75rem; }
   }
+
+nav ul{gap:clamp(.85rem,2.1vw,2.5rem)}
+#threads{scroll-margin-top:4rem;background:#fff}
+#threads header,#threads .folio{padding:clamp(2rem,6vw,6rem) 7vw}
+#threads header{background:#f7efdf;text-align:center}
+#threads h2{font:700 clamp(2.7rem,10vw,9rem)/1.1 var(--serif);letter-spacing:-.055em;margin:.9rem 0 1.6rem}
+#threads em,#threads a:not(.btn){color:var(--red)}
+#threads .kicker,#threads small{font:500 .73rem/1.6 var(--mono);text-transform:uppercase;letter-spacing:.12em;color:var(--red-deep)}
+#threads header .ap{max-width:42rem;margin:1rem auto}
+#threads .pair,#threads .samples{display:grid;gap:2rem;grid-template-columns:repeat(2,minmax(0,1fr))}
+#threads .pair{max-width:52rem;margin:2rem auto 1rem;border-block:1px solid #cbbda8;padding:1.5rem 0}
+#threads strong,#threads h3{font:700 clamp(1.7rem,3.5vw,3.4rem)/1.2 var(--serif);display:block;margin-bottom:.55rem}
+#threads .samples{grid-template-columns:repeat(3,minmax(0,1fr));margin:2rem 0 4rem}
+#threads article{border-top:2px solid var(--black);padding-top:1rem}
+#threads h4{font:italic 700 1.65rem/1.4 var(--serif)}
+#threads blockquote{margin:1rem 0;line-height:1.65}
+#threads summary{cursor:pointer;color:var(--red);font-weight:500}
+#threads img{display:block;width:100%;max-width:27rem;height:auto;margin:1rem auto}
+#threads .aud{border-top:1px solid #aaa;padding-top:2rem;grid-template-columns:3fr 2fr;max-width:none;margin-bottom:0;border-bottom:0}
+@media(max-width:950px){#threads .samples{grid-template-columns:repeat(2,minmax(0,1fr))}nav ul{gap:.7rem}}
+@media(max-width:660px){#threads .samples,#threads .pair{grid-template-columns:1fr;gap:1.5rem}}
+@media(min-width:961px) and (max-width:1599px){.hero-stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:960px){nav ul{overflow-x:auto;white-space:nowrap;gap:1.3rem;padding:.25rem 0}nav{gap:1.2rem;padding: .85rem 1rem}nav .nav-logo{flex:none}}
 </style>
 </head>
 <body>
+<script>
+  // A standalone local preview loads media from the existing public portfolio.
+  if (location.protocol === 'file:') {
+    document.addEventListener('DOMContentLoaded', () => {
+      const root = 'https://crzyyon-coder.github.io/Portfolio/';
+      document.querySelectorAll('img[src],video[src],a[href$=".pdf"]').forEach(el => {
+        const key = el.hasAttribute('src') ? 'src' : 'href';
+        el[key] = new URL(el.getAttribute(key),root).href;
+      });
+    });
+  }
+</script>
 
 <nav>
   <a href="#hero" class="nav-logo">Ciarra<span>.</span></a>
@@ -219,6 +254,7 @@
     <li><a href="#about">About</a></li>
     <li><a href="#featured">Video</a></li>
     <li><a href="#commentary">Commentary</a></li>
+    <li><a href="#threads">Threads</a></li>
     <li><a href="#campaigns">Campaigns</a></li>
     <li><a href="#mpp">Brand</a></li>
     <li><a href="#editorial">Editorial</a></li>
@@ -240,8 +276,8 @@
   </div>
   <div class="hero-right">
     <div class="hero-stats">
-      <div class="stat"><div class="stat-num">3.2M+</div><div class="stat-label">Organic Threads impressions</div></div>
-      <div class="stat"><div class="stat-num">17K+</div><div class="stat-label">Organic likes</div></div>
+      <div class="stat"><div class="stat-num">16.86M</div><div class="stat-label">Threads views · 30 days</div></div>
+      <div class="stat"><div class="stat-num">5.07M</div><div class="stat-label">Threads viewers · 30 days</div></div>
       <div class="stat"><div class="stat-num">67K</div><div class="stat-label">Facebook organic views · 28 days</div></div>
       <div class="stat"><div class="stat-num">137K</div><div class="stat-label">YouTube Shorts views</div></div>
     </div>
@@ -280,7 +316,7 @@
     <p class="ap">Her work centers on the belief that every brand carries an energy — a feeling — that shapes how audiences respond. Through strategic visuals, thoughtful narratives, and elevated campaign direction, she transforms ideas into experiences that are intentional, human, and unforgettable.</p>
     <div class="pullquote">"From conceptual campaigns to content direction across beauty, lifestyle, and wellness — I bring a vision that is both intuitive and strategic. <em>Merging aesthetics with purpose</em> to help brands show up with clarity and confidence."</div>
     <p class="ap">As founder of <strong>My Pure Package</strong>, she has seen brand-building from every angle: concepting, formulating, naming, packaging, photographing, and launching. That full-stack creative ownership is rare, and it shows in every concept she touches.</p>
-    <p class="ap">Her organic storytelling has generated 3.2M+ impressions and 17K+ likes on Threads, 67K organic Facebook views in the last 28 days, and 137K YouTube Shorts views — alongside consistent follower growth across platforms.</p>
+    <p class="ap">Her organic storytelling has generated 16.86M views from 5.07M viewers on Threads in 30 days, 67K organic Facebook views in 28 days, and 137K YouTube Shorts views — alongside consistent follower growth across platforms.</p>
     <div class="bridge">
       <p class="bridge-label">Strategic Range</p>
       <p>Alongside her creative work, Ciarra serves as Financial Systems Information Owner and Communications Lead for the U.S. Air Force — translating complex enterprise systems into clear, human language for thousands of users. Same skill, different terrain: making the complicated feel approachable.</p>
@@ -398,6 +434,28 @@
   </div>
 </section>
 
+
+<section id="threads" aria-labelledby="threads-title">
+<header>
+<p class="kicker">Threads case study &nbsp; / &nbsp; @ciarra_says</p>
+<h2 id="threads-title">Ciarra <em>Says</em></h2>
+<p class="ap">“Rewatching The Game as an adult is realizing...”</p>
+<p class="ap">When I first watched, I wanted to know if Melanie and Derwin would make it. Watching again, I had a different question. How much of her own life did Melanie have to rearrange to keep them together?</p>
+<p class="ap">That shift became the premise of my rewatch series. I pair a familiar scene from Black film or television with one observation about love, ambition or accountability. Readers can come back to the same scene with their own take.</p>
+<div class="pair"><div><strong>16,856,683</strong>Threads views</div><div><strong>5,074,875</strong>Threads viewers</div></div>
+<p class="kicker">Profile insights · 30 days · Nov 18 – Dec 17</p>
+<details><summary>View profile insights</summary><img loading="lazy" src="threads-30-day.jpeg" alt="View profile insights on Threads"></details>
+</header>
+<div class="folio"><p class="slabel">Selected writing</p>
+<h3>From the <em>rewatch series</em> and beyond</h3>
+<p>Individual post counts reflect the screenshots below. They cover different time periods.</p>
+<div class="samples"><article><h4>The Game</h4><small>4.8M views</small><blockquote>“we spent so much time wondering whether Melanie and Derwin would make it... we barely talked about how much of HER life Melanie kept rearranging to make sure they did.”</blockquote><details><summary>View original post · The Game</summary><img loading="lazy" src="the-game-insights.jpeg" alt="View original post · The Game on Threads"></details></article><article><h4>ATL</h4><small>4.5M views</small><blockquote>“She decided he wouldn’t accept the real her before he ever got to meet her.”</blockquote><details><summary>View original post · ATL</summary><img loading="lazy" src="atl-post.jpeg" alt="View original post · ATL on Threads"></details></article><article><h4>Baby Boy</h4><small>2.4M views</small><blockquote>“Jody wanted the respect of a grown man but the grace of a little boy.”</blockquote><details><summary>View original post · Baby Boy</summary><img loading="lazy" src="baby-boy-insights.jpeg" alt="View original post · Baby Boy on Threads"></details></article><article><h4>Love Jones</h4><small>1.3M views</small><blockquote>“Darius and Nina had incredible chemistry... but half their problems came from two people who felt deeply and communicated terribly.”</blockquote><details><summary>View original post · Love Jones</summary><img loading="lazy" src="love-jones-insights.jpeg" alt="View original post · Love Jones on Threads"></details></article><article><h4>The Parkers</h4><small>1.2M views</small><blockquote>“when maybe the better ending would’ve been Nikki realizing she deserved someone who chose her without all that convincing.”</blockquote><details><summary>View original post · The Parkers</summary><img loading="lazy" src="the-parkers-post.jpeg" alt="View original post · The Parkers on Threads"></details></article><article><h4>On healing</h4><small>17.3K likes</small><blockquote>“No one talks about the part of healing where you have to accept that someone can love you... and still not know how to love you the way you need.”</blockquote><details><summary>View original post · On healing</summary><img loading="lazy" src="healing-post.jpeg" alt="View original post · On healing on Threads"></details></article></div>
+<div class="pair aud"><div><p class="slabel">Audience</p><h3>80% are <em>25–44</em></h3>
+<p class="ap">Ages 25–34 account for 45% of my audience, followed by ages 35–44 at 35%. Black Threads and Black American Threads are the two largest communities shown in my audience insights.</p>
+<details><summary>View audience breakdown</summary><img loading="lazy" src="audience-age.jpeg" alt="View audience breakdown on Threads"></details></div>
+<div><p class="slabel">Partnerships</p><h3>Work with me</h3><p class="ap">For a film release, a series anniversary or a brand collaboration, I start with the scene people still talk about.</p>
+<a class="btn btn-red" target="_blank" rel="noopener" href="ciarra-says-partnership-media-kit.pdf">Open media kit (PDF) ↗</a></div></div>
+</div></section>
 <section id="campaigns">
   <div class="camp-intro rv">
     <p class="slabel">05 — Multi Brand Concepts</p>
@@ -598,7 +656,7 @@
   <p>&copy; 2026 Ciarra Williams · The Stories We Tell LLC</p>
   <div class="foot-links">
     <a href="#">LinkedIn</a>
-    <a href="#">Threads</a>
+    <a href="https://www.threads.com/@ciarra_says">Threads</a>
     <a href="https://mypurepackage.com/" target="_blank" rel="noopener noreferrer">My Pure Package</a>
   </div>
 </footer>
